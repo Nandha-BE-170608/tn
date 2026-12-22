@@ -9,10 +9,11 @@ PATTERNS = {
     "phone_numbers": re.compile(r"(?<!\w)(?:\+?91[\s-]?)?[6-9]\d{9}(?!\w)"),
     "upi_ids": re.compile(r"(?<![\w.+-])[a-z0-9._-]{2,256}@[a-z][a-z0-9.-]{1,63}\b", re.I),
     "urls": re.compile(r"\bhttps?://[^\s<>\"']+", re.I),
-    "ip_addresses": re.compile(r"(?<![\w.])(?:\d{1,3}\.){3}\d{1,3}(?![\w.])"),
+    "ip_addresses": re.compile(r"(?<![\w.])(?:\d{1,3}\.){3}\d{1,3}(?!\d|\.\d)"),
     "timestamps": re.compile(
         r"\b(?:\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(?::\d{2})?Z?"
-        r"|\d{1,2}[/-]\d{1,2}[/-]\d{2,4}(?:\s+\d{1,2}:\d{2}(?::\d{2})?)?)\b"
+        r"|\d{1,2}[/-]\d{1,2}[/-]\d{2,4}(?:\s+(?:at\s+)?\d{1,2}:\d{2}(?::\d{2})?)?)\b",
+        re.I,
     ),
     "bank_accounts": re.compile(
         r"\b(?:account(?:\s*(?:no\.?|number))?|a/c|acct\.?)[\s:#-]*(\d{9,18})\b", re.I

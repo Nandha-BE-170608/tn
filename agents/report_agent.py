@@ -2,17 +2,23 @@
 
 import hashlib
 import json
-from datetime import datetime
+from datetime import datetime, timezone
 
 
 def _parse_timestamp(value):
-    value = value.strip()
+    value = value.strip().replace(" at ", " ")
     if value.endswith("Z"):
         value = value[:-1] + "+00:00"
     try:
         return datetime.fromisoformat(value)
     except ValueError:
-        for pattern in ("%d/%m/%Y %H:%M:%S", "%d/%m/%Y %H:%M", "%d-%m-%Y %H:%M"):
+        for pattern in (
+            "%d/%m/%Y %H:%M:%S",
+            "%d/%m/%Y %H:%M",
+            "%d/%m/%Y",
+            "%d-%m-%Y %H:%M",
+            "%d-%m-%Y",
+        ):
             try:
                 return datetime.strptime(value, pattern)
             except ValueError:
@@ -40,7 +46,17 @@ def build_timeline(complaint, indicators, correlations):
             }
         )
 
-    events.sort(key=lambda event: (_parse_timestamp(event["timestamp"]) or datetime.max, event["source"]))
+    def sort_key(event):
+        parsed = _parse_timestamp(event["timestamp"])
+        if parsed is None:
+            return (float("inf"), event["source"])
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=timezone.utc)
+        else:
+            parsed = parsed.astimezone(timezone.utc)
+        return (parsed.timestamp(), event["source"])
+
+    events.sort(key=sort_key)
     return events
 
 
