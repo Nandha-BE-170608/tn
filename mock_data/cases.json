@@ -1,0 +1,42 @@
+[
+  {
+    "case_id": "DEMO-2026-001",
+    "reported_at": "2026-05-22T09:30:00Z",
+    "summary": "Victim reported a fake refund page and UPI collect request.",
+    "indicators": {
+      "phone_numbers": ["9876543210"],
+      "upi_ids": ["support.agent@mockbank"],
+      "urls": ["https://refund-check.example.com/claim"]
+    }
+  },
+  {
+    "case_id": "DEMO-2026-002",
+    "reported_at": "2026-06-02T14:05:00Z",
+    "summary": "A caller impersonated bank support and requested a verification payment.",
+    "indicators": {
+      "phone_numbers": ["9876543210"],
+      "upi_ids": ["collections@mockbank"],
+      "ip_addresses": ["203.0.113.10"]
+    }
+  },
+  {
+    "case_id": "DEMO-2026-003",
+    "reported_at": "2026-06-10T11:45:00Z",
+    "summary": "Phishing message used a lookalike delivery notification.",
+    "indicators": {
+      "phone_numbers": ["9123456780"],
+      "upi_ids": ["parcel.demo@mockbank"],
+      "urls": ["https://track-parcel.example.net/update"]
+    }
+  },
+  {
+    "case_id": "DEMO-2026-004",
+    "reported_at": "2026-06-13T16:20:00Z",
+    "summary": "Repeated UPI collection requests were sent from a shared contact.",
+    "indicators": {
+      "phone_numbers": ["9876543210"],
+      "upi_ids": ["support.agent@mockbank"],
+      "bank_accounts": ["123456789012"]
+    }
+  }
+]

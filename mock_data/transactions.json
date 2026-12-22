@@ -1,0 +1,62 @@
+[
+  {
+    "transaction_id": "TXN-DEMO-1042",
+    "timestamp": "2026-06-14T10:22:00Z",
+    "channel": "UPI",
+    "amount_inr": 12500,
+    "from_upi": "arun.demo@mockbank",
+    "to_upi": "support.agent@mockbank",
+    "from_account": "998877665544",
+    "to_account": "123456789012",
+    "indicators": {
+      "phone_numbers": ["9876543210"],
+      "upi_ids": ["support.agent@mockbank"],
+      "urls": ["https://refund-check.example.com/claim"]
+    }
+  },
+  {
+    "transaction_id": "TXN-DEMO-1031",
+    "timestamp": "2026-06-02T14:18:00Z",
+    "channel": "UPI",
+    "amount_inr": 4900,
+    "from_upi": "meena.demo@mockbank",
+    "to_upi": "collections@mockbank",
+    "from_account": "887766554433",
+    "to_account": "123456789012",
+    "indicators": {
+      "phone_numbers": ["9876543210"],
+      "upi_ids": ["collections@mockbank"],
+      "ip_addresses": ["203.0.113.10"]
+    }
+  },
+  {
+    "transaction_id": "TXN-DEMO-1099",
+    "timestamp": "2026-06-13T16:45:00Z",
+    "channel": "UPI",
+    "amount_inr": 7800,
+    "from_upi": "kavi.demo@mockbank",
+    "to_upi": "support.agent@mockbank",
+    "from_account": "776655443322",
+    "to_account": "123456789012",
+    "indicators": {
+      "phone_numbers": ["9876543210"],
+      "upi_ids": ["support.agent@mockbank"],
+      "bank_accounts": ["123456789012"]
+    }
+  },
+  {
+    "transaction_id": "TXN-DEMO-2001",
+    "timestamp": "2026-06-11T08:10:00Z",
+    "channel": "UPI",
+    "amount_inr": 2100,
+    "from_upi": "nila.demo@mockbank",
+    "to_upi": "parcel.demo@mockbank",
+    "from_account": "665544332211",
+    "to_account": "112233445566",
+    "indicators": {
+      "phone_numbers": ["9123456780"],
+      "upi_ids": ["parcel.demo@mockbank"],
+      "urls": ["https://track-parcel.example.net/update"]
+    }
+  }
+]
